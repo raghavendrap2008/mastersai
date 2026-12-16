@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '15'               # bump to refresh cached css/js
+V = '16'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -241,6 +241,39 @@ BIZ = {"@context": "https://schema.org", "@type": "ProfessionalService", "name":
        "areaServed": "Worldwide"}
 
 # ---------- home ----------
+# home top, as on psychicvasu.com: a running list of services under the nav, a sliding services banner, a gold name strip
+SLIDES = [
+    ('black-magic-removal', 'Spiritual protection', 'Black magic removal', 'Prayers and remedies from Master Sai'),
+    ('get-your-ex-love-back', 'Are things going wrong in love?', 'Get your ex love back', 'He reads what went wrong and what can mend'),
+    ('evil-eye-removal', 'Free yourself from', 'Evil eye and negative energy', 'Cleansing and protection for you and your home'),
+    ('psychic-reading', 'Clear answers for life', 'Psychic reading', 'Love, career, money and family'),
+    ('husband-wife-problems', 'Bring peace back home', 'Husband and wife problems', 'Guidance for a calmer marriage'),
+    ('bad-luck-removal', 'Turn your luck around', 'Bad luck removal', 'Clear the blockages holding you back'),
+    ('spiritual-healing', 'Restore your peace', 'Spiritual healing', 'Healing for mind, body and spirit'),
+]
+
+def home_top():
+    run = lambda hide: ''.join(f'<a{" tabindex=\"-1\"" if hide else ""} href="{s["slug"]}.html">{e(s["name"])}</a><i aria-hidden="true">✦</i>' for s in S)
+    by = {s['slug']: s for s in S}
+    def slide(n, slug, kick, title, sub):
+        f = by[slug]['img']; w, h = SIZES[f]
+        off = '' if n == 0 else ' aria-hidden="true" tabindex="-1"'
+        return (f'<a class="banner__slide" href="{slug}.html"{off}><span class="banner__text"><span class="banner__kicker">{e(kick)}</span>'
+                f'<span class="banner__title">{e(title)}</span><span class="banner__sub">{e(sub)}</span></span>'
+                f'<span class="banner__pic"><img src="assets/img/{f}" alt="" width="{w}" height="{h}" decoding="async"></span></a>')
+    dots = ''.join(f'<button type="button" class="banner__dot" aria-label="Show slide {n + 1}"{" aria-current=\"true\"" if n == 0 else ""}></button>' for n in range(len(SLIDES)))
+    return f'''
+<div class="ticker" aria-label="Services">
+  <div class="ticker__track"><div class="ticker__run">{run(False)}</div><div class="ticker__run" aria-hidden="true">{run(True)}</div></div>
+</div>
+<div class="banner" role="region" aria-roledescription="carousel" aria-label="Popular services">
+  <div class="banner__viewport">
+    <div class="banner__track">{''.join(slide(n, *x) for n, x in enumerate(SLIDES))}</div>
+    <div class="banner__dots">{dots}</div>
+  </div>
+  <a class="banner__fixed" href="{e(wa(HELLO))}"><span class="banner__brand">{NAME}</span><span class="banner__num">{I_WA}{PHONE}</span></a>
+</div>'''
+
 def home():
     title = f'{NAME}: psychic and spiritual healer in Brooklyn, New York'
     desc = f'Psychic readings and spiritual healing for love, family, bad luck and black magic. Talk to {NAME} by WhatsApp, phone or in person in Brooklyn.'
@@ -260,7 +293,7 @@ def home():
     ]
     ch = ''.join(f'<div class="tile step span-4"><div class="tile__media">{img(f, a)}</div><div class="tile__head"><h3>{e(t)}</h3></div><p>{e(p)}</p></div>' for f, a, t, p in steps)
     return head(title, desc, '/', ld=[BIZ, {"@context": "https://schema.org", "@type": "WebSite", "name": f"Psychic {NAME}", "url": SITE + "/"}, faq_ld(HOME_FAQ)],
-                moments=('word-highlight',)) + hero(
+                moments=('word-highlight',)) + home_top() + hero(
         'Psychic and <em>spiritual healer</em> in Brooklyn',
         f'Psychic readings and healing for love, family, bad luck and black magic. {NAME} listens first and tells you plainly what he sees.',
         img('golden-reader.jpg', 'A robed figure of gold light reading an open book', lazy=False, extra=' style="--ly-pos: 50% 30%"'),
