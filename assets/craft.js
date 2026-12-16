@@ -11,7 +11,7 @@ const CFG = {
   menus: '.nav__links > .nav__item',
   search: [{ when: '#states .state-list', mount: '.hero__text .btn-row', after: true, scope: 'main', items: 'a[href^="psychic-in-"]',
     unit: 'li, .tile', group: 'main > section', label: 'Find your city, state or country',
-    none: 'No match. Master Sai reads for any place by WhatsApp video or phone.' }],
+    none: 'No match. Vasudev reads for any place by WhatsApp video or phone.' }],
 };
 
 const doc = document.documentElement;

@@ -1,4 +1,4 @@
-# Builds every page of the Master Sai site from tools/content.py.  Run: python3 tools/build.py
+# Builds every page of the Vasudev site from tools/content.py.  Run: python3 tools/build.py
 # Design system: the taste kit in /kit (system.css, motion, layout, moments), page CSS in assets/page.css.
 # deal: hero split, nav-mega, close-type, footer-columns, buttons arrow, rhythm dark-band (prayers),
 #       palette: the client's ivory and deep red, type instrument-serif, moments photo-chapters + word-highlight
@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '17'               # bump to refresh cached css/js
+V = '18'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -179,7 +179,7 @@ def closing(h2=f'Book a reading with {NAME}', line=None, msg=HELLO):
       <div class="grid">
         <div class="span-4 stack-4">
           <a class="nav__logo" href="index.html">{MARK}{NAME}</a>
-          <p class="footer__lede">Psychic, astrologer and spiritual healer in Brooklyn, New York.</p>
+          <p class="footer__lede">Psychic, astrologer and spiritual healer in Queens, New York.</p>
         </div>
         <div class="span-3 start-6 footer__col"><h3>Most asked</h3><ul>{pop}</ul></div>
         <div class="span-2 footer__col"><h3>Explore</h3><ul><li><a href="index.html#services">All services</a></li><li><a href="prayers.html">Prayers</a></li><li><a href="areas.html">Locations</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
@@ -217,7 +217,7 @@ def hero(h1, lead, picture, notice, msg=HELLO, second=None, float_card=True):
       <h1 id="hero-h">{h1}</h1>
       <p class="hero__lead">{lead}</p>
       <div class="btn-row">{main_btn(wa(msg))}{second}</div>
-      <ul class="hero__facts"><li>Brooklyn and online</li><li>Clients worldwide</li><li>Private and confidential</li></ul>
+      <ul class="hero__facts"><li>Queens and online</li><li>Clients worldwide</li><li>Private and confidential</li></ul>
     </div>
     <div class="hero__media span-6 start-7">{picture}{fc}</div>
   </div></div>
@@ -237,13 +237,13 @@ def tile(s, line=None):
 
 BIZ = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": f"Psychic {NAME}", "alternateName": NAME,
        "url": SITE + "/", "image": SITE + "/assets/share.jpg", "telephone": PHONE.replace(' ', '-'), "email": EMAIL,
-       "address": {"@type": "PostalAddress", "addressLocality": "Brooklyn", "addressRegion": "NY", "addressCountry": "US"},
+       "address": {"@type": "PostalAddress", "addressLocality": "Queens", "addressRegion": "NY", "addressCountry": "US"},
        "areaServed": "Worldwide"}
 
 # ---------- home ----------
 # home top, as on psychicvasu.com: a running list of services under the nav, a sliding services banner, a gold name strip
 SLIDES = [
-    ('black-magic-removal', 'Spiritual protection', 'Black magic removal', 'Prayers and remedies from Master Sai'),
+    ('black-magic-removal', 'Spiritual protection', 'Black magic removal', 'Prayers and remedies from Vasudev'),
     ('get-your-ex-love-back', 'Are things going wrong in love?', 'Get your ex love back', 'He reads what went wrong and what can mend'),
     ('evil-eye-removal', 'Free yourself from', 'Evil eye and negative energy', 'Cleansing and protection for you and your home'),
     ('psychic-reading', 'Clear answers for life', 'Psychic reading', 'Love, career, money and family'),
@@ -275,8 +275,8 @@ def home_top():
 </div>'''
 
 def home():
-    title = f'{NAME}: psychic and spiritual healer in Brooklyn, New York'
-    desc = f'Psychic readings and spiritual healing for love, family, bad luck and black magic. Talk to {NAME} by WhatsApp, phone or in person in Brooklyn.'
+    title = f'{NAME}: psychic and spiritual healer in Queens, New York'
+    desc = f'Psychic readings and spiritual healing for love, family, bad luck and black magic. Talk to {NAME} by WhatsApp, phone or in person in Queens.'
     tiles1 = ''.join(tile(s) for s in POPULAR[:4]); tiles2 = ''.join(tile(s) for s in POPULAR[4:8])
     groups = ''.join(
         f'<div class="svc-group span-3"><div class="tile__media">{img(GROUP_IMG[k][0], GROUP_IMG[k][1], pos=GROUP_IMG[k][2])}</div>'
@@ -287,14 +287,14 @@ def home():
         ('money-stress.jpg', 'A worried man at his kitchen table with bills and a calculator', '1. Tell him what is wrong',
          f'Send a WhatsApp message or call {PHONE}. A few lines about what is weighing on you is enough to begin.'),
         ('tarot.jpg', 'Tarot cards laid out on a dark cloth', '2. He reads your situation',
-         'By video call, phone or in person in Brooklyn. He listens first, then tells you what he sees.'),
+         'By video call, phone or in person in Queens. He listens first, then tells you what he sees.'),
         ('puja.jpg', 'Oil lamps, incense and palm-leaf scriptures in a stone temple', '3. Prayers and remedies',
          'Where it helps, he performs prayers for you and gives you steps to follow at home.'),
     ]
     ch = ''.join(f'<div class="tile step span-4"><div class="tile__media">{img(f, a)}</div><div class="tile__head"><h3>{e(t)}</h3></div><p>{e(p)}</p></div>' for f, a, t, p in steps)
     return head(title, desc, '/', ld=[BIZ, {"@context": "https://schema.org", "@type": "WebSite", "name": f"Psychic {NAME}", "url": SITE + "/"}, faq_ld(HOME_FAQ)],
                 moments=('word-highlight',)) + home_top() + hero(
-        'Psychic and <em>spiritual healer</em> in Brooklyn',
+        'Psychic and <em>spiritual healer</em> in Queens',
         f'Psychic readings and healing for love, family, bad luck and black magic. {NAME} listens first and tells you plainly what he sees.',
         img('golden-reader.jpg', 'A robed figure of gold light reading an open book', lazy=False, extra=' style="--ly-pos: 50% 30%"'),
         'Readings by WhatsApp video, phone or in person') + f'''
@@ -312,7 +312,7 @@ def home():
 <section class="section statement" id="about" data-moment="word-highlight" aria-labelledby="about-h">
   <div class="wrap">
     <h2 id="about-h" class="about-h">About {NAME}</h2>
-    <p class="mo-wh__text">{NAME} is a psychic, astrologer and healer in Brooklyn. People come to him when ordinary advice has not helped. He listens first, reads what is really going on, and tells you <strong>the truth</strong>, even when it is not what you hoped to hear.</p>
+    <p class="mo-wh__text">{NAME} is a psychic, astrologer and healer in Queens. People come to him when ordinary advice has not helped. He listens first, reads what is really going on, and tells you <strong>the truth</strong>, even when it is not what you hoped to hear.</p>
     <dl class="about-facts">
       <div><dt>Call or WhatsApp</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
@@ -355,12 +355,12 @@ def home():
 
 # ---------- service pages ----------
 def service(s):
-    title = f'{s["name"]} in Brooklyn and online: {NAME}'
+    title = f'{s["name"]} in Queens and online: {NAME}'
     desc = s['lead'] if len(s['lead']) <= 160 else s['lead'][:157].rsplit(' ', 1)[0] + '…'
     url = f'/{s["slug"]}.html'
     group = dict(GROUPS)[s['group']]
     mo = MORE[s['slug']]
-    qs = s['faq'] + mo['faq'] + [(f'Can I talk to {NAME} from outside New York?', 'Yes. Sessions happen by WhatsApp video or phone wherever you live, or in person in Brooklyn.'),
+    qs = s['faq'] + mo['faq'] + [(f'Can I talk to {NAME} from outside New York?', 'Yes. Sessions happen by WhatsApp video or phone wherever you live, or in person in Queens.'),
                      ('Is everything private?', f'Yes. What you share stays between you and {NAME}.')]
     msg = f'Hello {NAME}, I need help with {s["name"].lower()}.'
     rel = [x for x in S if x['group'] == s['group'] and x['slug'] != s['slug']][:4]
@@ -426,7 +426,7 @@ def prayers():
     <div class="span-6 start-7 frame frame--photo pr-frame">{img(p["img"], p["name"], cls="frame__img", pos=p["pos"])}</div>
   </div></div>
 </section>''' for i, p in enumerate(PRAYERS))
-    return head(f'Prayers for protection and peace: {NAME}, Brooklyn', f'Kali Mata, Hanuman, Aghora, Shiva, Rama and Sita prayers and chakra healing, performed by {NAME} for protection, love and peace.', '/prayers.html', og='pray-kali.jpg') + hero(
+    return head(f'Prayers for protection and peace: {NAME}, Queens', f'Kali Mata, Hanuman, Aghora, Shiva, Rama and Sita prayers and chakra healing, performed by {NAME} for protection, love and peace.', '/prayers.html', og='pray-kali.jpg') + hero(
         'Prayers for protection, love and peace',
         f'Traditional prayers performed by {NAME} for you and your family, wherever you live. Kali Mata and Hanuman are the strongest shields against black magic and fear.',
         img('shiva-dark.jpg', 'Shiva with many arms in a beam of light, drawn in black and white', lazy=False, extra=' style="--ly-pos: 50% 35%"'),
@@ -449,11 +449,11 @@ def area_tile(x):
 def location(x):
     place, short = x['place'], x.get('short', x['place'])
     title = f'Psychic in {place}, {x["region"]}: {NAME}' if place != x['region'] else f'Psychic in {place}: {NAME}'
-    how = 'by WhatsApp video or phone' if x.get('abroad') else 'by WhatsApp video, phone or in person in Brooklyn'
+    how = 'by WhatsApp video or phone' if x.get('abroad') else 'by WhatsApp video, phone or in person in Queens'
     desc = f'Psychic readings, healing and protection for people in {short}, {how}, with {NAME}.'
     url = f'/{x["slug"]}.html'
     qs = x['faq'] + [('Is everything private?', f'Yes. What you share stays between you and {NAME}.'),
-                     ('Are results guaranteed?', 'No. Master Sai gives guidance and spiritual remedies, and results vary from person to person.')]
+                     ('Are results guaranteed?', 'No. Vasudev gives guidance and spiritual remedies, and results vary from person to person.')]
     msg = f'Hello {NAME}, I am in {short} and would like to book a reading.'
     ld = [{**BIZ, "areaServed": {"@type": x['kind'], "name": f'{place}, {x["region"]}' if place != x['region'] else place}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -464,7 +464,7 @@ def location(x):
     hoods = ''.join(f'<li><span class="rows__name">{e(a)}</span></li>' for a in x['areas'].replace(' and ', ', ').split(', '))
     pic = img(x['img'], x['alt'], lazy=False)
     lead = (f'Readings, healing and protection for people in {e(short)}, by WhatsApp video or phone, booked in your local time.' if x.get('abroad')
-            else f'Readings, healing and protection for people in {e(short)}: by WhatsApp video, by phone, or in person in Brooklyn.')
+            else f'Readings, healing and protection for people in {e(short)}: by WhatsApp video, by phone, or in person in Queens.')
     sv = lambda xs: ', '.join(f'<a href="{p["slug"]}.html">{e(p["short"].lower())}</a>' for p in xs)
     why = (f'<p>{NAME} is known for {sv(POPULAR[:3])} and {sv(POPULAR[3:4])}, and these are what people in {e(short)} ask him for most. '
            f'He also helps with {sv(POPULAR[4:7])} and {sv(POPULAR[7:8])}.</p>')
@@ -511,10 +511,10 @@ def areas():
     slug = {x['place']: x['slug'] for x in L + STATES}
     states = ''.join(f'<li><a href="{slug[n]}.html">{e(n)}</a></li>' for n in STATE_ORDER)
     countries = ''.join(f'<li><a href="{COUNTRY_SLUG[c] + ".html" if c in COUNTRY_SLUG else "#states"}">{e(c)}</a></li>' for c in COUNTRIES)
-    return head(f'Locations: {NAME}, psychic in Brooklyn and online', f'{NAME} reads for people in Brooklyn, Queens, Manhattan, the Bronx, Staten Island, Long Island and New Jersey, and worldwide by WhatsApp video.', '/areas.html') + hero(
+    return head(f'Locations: {NAME}, psychic in Queens and online', f'{NAME} reads for people in Queens, Brooklyn, Manhattan, the Bronx, Staten Island, Long Island and New Jersey, and worldwide by WhatsApp video.', '/areas.html') + hero(
         'Psychic readings across New York and worldwide',
-        f'{NAME} works from Brooklyn. People nearby can meet him in person; everyone else talks to him by WhatsApp video or phone.',
-        img('healing.jpg', 'A figure of soft light sitting in prayer', lazy=False), 'Brooklyn, New York and online', float_card=False) + f'''
+        f'{NAME} works from Queens. People nearby can meet him in person; everyone else talks to him by WhatsApp video or phone.',
+        img('healing.jpg', 'A figure of soft light sitting in prayer', lazy=False), 'Queens, New York and online', float_card=False) + f'''
 
 <section class="section" id="nyc" style="--hm: 2" aria-labelledby="nyc-h">
   <div class="wrap">
