@@ -215,13 +215,13 @@ a.tile:hover .tile__head h3 { color: var(--gold); }
 }
 
 /* ---------- home top, as on psychicvasu.com: services ticker, services banner, gold name strip ---------- */
-.ticker { overflow: hidden; background: #fbf8f3; border-bottom: 1px solid rgb(158 27 32 / .18); position: sticky; top: var(--nav); z-index: 40; margin-top: var(--nav); }
+.ticker { overflow: hidden; background: linear-gradient(90deg, #c58d24, #f7cf5c 50%, #c58d24); border-bottom: 1px solid rgb(90 15 20 / .35); position: sticky; top: var(--nav); z-index: 40; margin-top: var(--nav); }
 .ticker__track { display: flex; width: max-content; animation: ticker 110s linear infinite; }
 .ticker:hover .ticker__track { animation-play-state: paused; }
 .ticker__run { display: flex; align-items: center; flex: none; }
-.ticker a { padding: 14px 22px; font: 600 14px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: #7a1418; white-space: nowrap; transition: color var(--dur) var(--ease); }
-.ticker a:hover { color: #c0262c; }
-.ticker i { font-style: normal; color: #c8962e; font-size: 12px; }
+.ticker a { padding: 14px 22px; font: 600 14px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: #4a0a0e; white-space: nowrap; transition: color var(--dur) var(--ease); }
+.ticker a:hover { color: #9e1b20; }
+.ticker i { font-style: normal; color: #7a1418; font-size: 12px; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 .banner { position: relative; overflow: clip; contain: paint; background: #200508; }
 .banner__viewport { position: relative; overflow: hidden; }
@@ -243,11 +243,14 @@ a.tile:hover .tile__head h3 { color: var(--gold); }
 .banner__dot::after { content: ""; width: 8px; height: 8px; border-radius: 99px; background: rgb(255 255 255 / .4); transition: width var(--dur) var(--ease), background var(--dur) var(--ease); }
 .banner__dot[aria-current="true"]::after { width: 22px; background: #f2b632; }
 .banner__fixed { display: flex; align-items: center; justify-content: center; gap: 10px 28px; flex-wrap: wrap; padding: 12px var(--gut);
-  background: linear-gradient(90deg, #c58d24, #f7cf5c 50%, #c58d24); color: #1a0a04; text-align: center; transition: filter var(--dur) var(--ease); }
-.banner__fixed:hover { filter: brightness(1.08); }
+  background: linear-gradient(90deg, #2a0609, #4a0a0e 50%, #2a0609); color: #ffd76a; text-align: center; transition: filter var(--dur) var(--ease);
+  border-block: 1px solid rgb(242 182 50 / .55); }
+.banner__fixed:hover { filter: brightness(1.2); }
+.banner__brand { background: linear-gradient(180deg, #fff6d8, #f2b632); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .banner__brand { font: 400 24px/1.1 var(--font-display); letter-spacing: .04em; }
 .banner__num { display: inline-flex; align-items: center; gap: 8px; font: 700 20px/1.1 var(--font-text); letter-spacing: .02em; }
-.banner__num svg { width: 22px; height: 22px; color: #128c3e; }
+.banner__num svg { width: 22px; height: 22px; color: #25d366; }
+.banner__num { color: #fff4e6; }
 @media (max-width: 767px) {
   .ticker a { padding: 11px 16px; font-size: 12px; }
   .banner__slide { grid-template-columns: 1fr; min-height: 300px; }
