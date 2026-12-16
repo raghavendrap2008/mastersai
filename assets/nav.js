@@ -10,4 +10,4 @@ document.querySelectorAll('.nav__item').forEach(item => {
 });
 
 // craft motions (magnetic buttons, glides, menus, place search...)
-import('./craft.js?v=1');
+import('./craft.js?v=2');
