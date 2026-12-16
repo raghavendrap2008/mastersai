@@ -8,3 +8,6 @@ document.querySelectorAll('.nav__item').forEach(item => {
     if (btn && getComputedStyle(btn).display !== 'none') btn.click(); else link.focus();
   });
 });
+
+// craft motions (magnetic buttons, glides, menus, place search...)
+import('./craft.js?v=1');
